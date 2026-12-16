@@ -10,11 +10,13 @@ class Balance:
     # Store the unique instance of the Balance class
     _instance = None
 
-    def __init__(self):
-        # Initialize attributes only once
-        if not hasattr(self, "balance"):
-            self.balance = 0.0
-            self.observers = []
+    def __new__(cls):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+            cls._instance.balance = 0.0
+            cls._instance.observers = []
+
+        return cls._instance
 
     @classmethod
     def get_instance(cls):
